@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/signal"
 
+	firebase "firebase.google.com/go"
 	"github.com/dundunlabs/grapher"
 	"github.com/dundunlabs/grapher/explorer/graphiql"
 	"github.com/dundunlabs/gun/contexts"
@@ -20,6 +21,7 @@ import (
 	"github.com/uptrace/bun/dialect/pgdialect"
 	"github.com/uptrace/bun/driver/pgdriver"
 	"github.com/uptrace/bun/extra/bundebug"
+	"google.golang.org/api/option"
 )
 
 //go:embed schema.gql
@@ -32,6 +34,16 @@ func main() {
 	db := bun.NewDB(sqldb, pgdialect.New()).WithQueryHook(bundebug.NewQueryHook(bundebug.FromEnv()))
 	defer db.Close()
 
+	fbopt := option.WithAuthCredentialsFile(option.ServiceAccount, os.Getenv("FIREBASE_CREDENTIALS_FILE"))
+	fbapp, err := firebase.NewApp(ctx, nil, fbopt)
+	if err != nil {
+		panic(err)
+	}
+	fbauth, err := fbapp.Auth(ctx)
+	if err != nil {
+		panic(err)
+	}
+
 	mux := http.NewServeMux()
 	mux.Handle("/graphql", &grapher.Handler{
 		Schema:   graphql.MustParseSchema(schemaGQL, resolver.NewRoot()),
@@ -43,6 +55,7 @@ func main() {
 		Handler: mux,
 		BaseContext: func(_ net.Listener) context.Context {
 			srvCtx := contexts.ContextWithDB(ctx, db)
+			srvCtx = contexts.ContextWithFirebaseAuth(srvCtx, fbauth)
 			return srvCtx
 		},
 	}
