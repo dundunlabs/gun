@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"database/sql"
 	_ "embed"
 	"fmt"
 	"net"
@@ -11,8 +12,14 @@ import (
 
 	"github.com/dundunlabs/grapher"
 	"github.com/dundunlabs/grapher/explorer/graphiql"
+	"github.com/dundunlabs/gun/contexts"
 	"github.com/dundunlabs/gun/resolver"
 	"github.com/graph-gophers/graphql-go"
+	_ "github.com/joho/godotenv/autoload"
+	"github.com/uptrace/bun"
+	"github.com/uptrace/bun/dialect/pgdialect"
+	"github.com/uptrace/bun/driver/pgdriver"
+	"github.com/uptrace/bun/extra/bundebug"
 )
 
 //go:embed schema.gql
@@ -20,6 +27,10 @@ var schemaGQL string
 
 func main() {
 	ctx := context.Background()
+
+	sqldb := sql.OpenDB(pgdriver.NewConnector(pgdriver.WithDSN(os.Getenv("DATABASE_URL"))))
+	db := bun.NewDB(sqldb, pgdialect.New()).WithQueryHook(bundebug.NewQueryHook(bundebug.FromEnv()))
+	defer db.Close()
 
 	mux := http.NewServeMux()
 	mux.Handle("/graphql", &grapher.Handler{
@@ -31,7 +42,8 @@ func main() {
 		Addr:    ":8080",
 		Handler: mux,
 		BaseContext: func(_ net.Listener) context.Context {
-			return ctx
+			srvCtx := contexts.ContextWithDB(ctx, db)
+			return srvCtx
 		},
 	}
 
