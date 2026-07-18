@@ -1,0 +1,6 @@
+github.com/dundunlabs/grapher v0.1.0 h1:Q1RlUNQ0YYVzZQNViyOohzQfMG1wLDoz6qwvIslC4s4=
+github.com/dundunlabs/grapher v0.1.0/go.mod h1:Y8M2s3OUfEubwgnN2vaXX1g+tsQtE1wNw6+BhVMWogA=
+github.com/dundunlabs/grapher/explorer/graphiql v0.1.0 h1:h7DhKQf71NuTLUMTqGCjnGQghNwRSp+BQfJGq4GRC1Y=
+github.com/dundunlabs/grapher/explorer/graphiql v0.1.0/go.mod h1:/nBj1IsVcWuB0lReyKofPKuOMdM99XrEYidej2Vl7oc=
+github.com/graph-gophers/graphql-go v1.10.2 h1:HXu6Wu5klCH4ALn1fQHVI20cjEIa4wftavHIgbLA4Fo=
+github.com/graph-gophers/graphql-go v1.10.2/go.mod h1:AsADheC4CCFwd8n1/QbkduTlHgYYMsRgtPihYVAlEsk=
