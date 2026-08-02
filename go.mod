@@ -5,6 +5,7 @@ go 1.26.5
 require (
 	github.com/dundunlabs/grapher v0.1.0
 	github.com/dundunlabs/grapher/explorer/graphiql v0.1.0
+	github.com/dundunlabs/pbm v0.0.0
 	github.com/graph-gophers/graphql-go v1.10.2
 	github.com/joho/godotenv v1.5.1
 	github.com/uptrace/bun v1.2.18
@@ -16,6 +17,7 @@ require (
 require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/fatih/color v1.18.0 // indirect
+	github.com/google/uuid v1.6.0 // indirect
 	github.com/jinzhu/inflection v1.0.0 // indirect
 	github.com/mattn/go-colorable v0.1.14 // indirect
 	github.com/mattn/go-isatty v0.0.20 // indirect
